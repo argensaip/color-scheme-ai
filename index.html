@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Color Scheme Panel</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+	<div class="card" role="region" aria-label="Color scheme panel">
+		<div class="toolbar">
+			<div class="swatch" aria-label="Current base color">
+				<div class="circle" aria-hidden="true" id="base-swatch"></div>
+				<div class="swatch-text">
+					<div class="label">Seed color</div>
+					<div class="hex" id="base-hex">#F55A5A</div>
+				</div>
+			</div>
+
+			<div class="control">
+				<label for="seed-picker" class="visually-hidden">Seed color picker</label>
+				<input type="color" id="seed-picker" aria-label="Seed color" value="#F55A5A" />
+			</div>
+
+			<div class="control">
+				<label for="scheme-select" class="visually-hidden">Color scheme mode</label>
+				<select id="scheme-select" aria-label="Color scheme mode">
+					<option value="monochrome">Monochrome</option>
+					<option value="monochrome-dark">Monochrome-dark</option>
+					<option value="monochrome-light">Monochrome-light</option>
+					<option value="analogic">Analogic</option>
+					<option value="complement">Complement</option>
+					<option value="analogic-complement">Analogic-complement</option>
+					<option value="triad">Triad</option>
+				</select>
+			</div>
+
+			<button class="btn" id="fetch-btn" aria-label="Get color scheme">Get color scheme</button>
+		</div>
+
+		<div class="colors" aria-label="Color bars" id="color-bars">
+			<!-- initial bars -->
+			<div class="bar" data-hex="#F55A5A" style="background:#F55A5A;">
+				<div class="label-container">
+					<div class="hex-label copyable" tabindex="0">#F55A5A</div>
+				</div>
+			</div>
+			<div class="bar" data-hex="#2B283A" style="background:#2B283A;">
+				<div class="label-container">
+					<div class="hex-label copyable" tabindex="0">#2B283A</div>
+				</div>
+			</div>
+			<div class="bar" data-hex="#FBF3AB" style="background:#FBF3AB;">
+				<div class="label-container">
+					<div class="hex-label copyable" tabindex="0">#FBF3AB</div>
+				</div>
+			</div>
+			<div class="bar" data-hex="#AAD1B6" style="background:#AAD1B6;">
+				<div class="label-container">
+					<div class="hex-label copyable" tabindex="0">#AAD1B6</div>
+				</div>
+			</div>
+			<div class="bar" data-hex="#A626D3" style="background:#A626D3;">
+				<div class="label-container">
+					<div class="hex-label copyable" tabindex="0">#A626D3</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="error" id="error-msg" aria-live="polite" style="display:none;"></div>
+		<div class="toast" id="toast" aria-live="polite" role="status" style="display:none;">Copied!</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+
+</html>
